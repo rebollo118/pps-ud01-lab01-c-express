@@ -1,4 +1,3 @@
-
 {
   "name": "ud01-lab01-express",
   "version": "1.0.0",
@@ -15,10 +14,19 @@
   "engines": {
     "node": ">=22"
   },
+  "//": [
+    "FIX lodash: 4.17.20 -> 4.18.1. Corrige 4 CVE (prototype pollution / command injection)",
+    "FIX minimist: 1.2.5 -> 1.2.6. Corrige 1 CVE crítica (prototype pollution)",
+    "FIX axios: 1.5.1 -> 1.20.0. Corrige 32 CVE (SSRF, CSRF, DoS)",
+    "FIX body-parser (dependencia de express): 2.3.0 -> 2.4.0 mediante overrides. Corrige 1 CVE (DoS)"
+  ],
   "dependencies": {
     "express": "^5.1.0",
-    "lodash": "4.17.20",
-    "minimist": "1.2.5",
-    "axios": "1.5.1"
+    "lodash": "4.18.1",
+    "minimist": "1.2.6",
+    "axios": "1.20.0"
+  },
+  "overrides": {
+    "body-parser": "2.4.0"
   }
 }

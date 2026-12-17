@@ -3,6 +3,10 @@
 # lo que permite reducir el tamaño final de la imagen.
 FROM node:22-alpine
 
+# FIX: busybox 1.38.0-r9 vulnerable (FIX AVAILABLE). apk upgrade aplica
+# los parches de seguridad publicados para los paquetes de Alpine.
+RUN apk upgrade --no-cache
+
 # Establece /app como directorio de trabajo dentro del contenedor.
 # Los siguientes comandos se ejecutarán tomando esta ruta como referencia.
 WORKDIR /app
